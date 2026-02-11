@@ -1,0 +1,196 @@
+================================================================================
+USB FORENSIC TOOLKIT - QUICK START GUIDE
+================================================================================
+
+INSTALLATION
+============
+
+1. Install required Python packages:
+   
+   pip install psutil watchdog --break-system-packages
+   
+   OR
+   
+   pip install -r requirements.txt --break-system-packages
+
+2. Make scripts executable (Linux/Mac):
+   
+   chmod +x usb_forensic_toolkit.py run_toolkit.py
+
+
+USAGE OPTIONS
+=============
+
+Option 1: Direct Run (Recommended)
+-----------------------------------
+sudo python3 usb_forensic_toolkit.py
+
+This will:
+- Start monitoring immediately
+- Display color-coded output in the terminal
+- Log all events to usb_forensics_logs/ directory
+- Generate a summary report when you press Ctrl+C
+
+
+Option 2: Interactive Menu
+---------------------------
+python3 run_toolkit.py
+
+This provides an interactive menu to:
+- Check dependencies
+- Install dependencies
+- Run the toolkit
+- View README
+
+
+Option 3: Quick Run
+-------------------
+python3 run_toolkit.py --run
+
+Runs the toolkit directly after checking dependencies.
+
+
+WHAT IT MONITORS
+================
+
+✓ USB device insertion and removal
+✓ File creation (with SHA-256 hash)
+✓ File modification (with updated hash)
+✓ File deletion
+✓ File moves/renames
+✓ Folder creation
+✓ Folder deletion
+✓ Folder moves/renames
+
+
+OUTPUT FILES
+============
+
+All output is saved to: usb_forensics_logs/
+
+1. Main Log File:
+   usb_forensics_YYYYMMDD_HHMMSS.log
+   - Complete event log with timestamps
+   - All device and file operations
+
+2. Per-Device Logs:
+   device_DeviceName_YYYYMMDD_HHMMSS.json
+   - Detailed JSON format
+   - All operations for that specific device
+   - File hashes included
+
+3. Summary Report:
+   summary_report_YYYYMMDD_HHMMSS.txt
+   - Human-readable summary
+   - Statistics and device history
+   - Generated when you stop the toolkit
+
+
+TERMINAL OUTPUT COLORS
+======================
+
+🟢 Green  - Device insertion, file/folder creation
+🟡 Yellow - File modifications
+🔴 Red    - Device removal, file/folder deletion
+🔵 Cyan   - File/folder moves, device information
+
+
+STOPPING THE TOOLKIT
+====================
+
+Press Ctrl+C to:
+1. Stop monitoring
+2. Generate final summary report
+3. Clean shutdown
+
+
+TROUBLESHOOTING
+===============
+
+Problem: "Permission denied" errors
+Solution: Run with sudo (Linux) or as Administrator (Windows)
+
+Problem: No devices detected
+Solution: Ensure USB drives are properly mounted
+         Linux: Check /media or /mnt
+         Windows: Check drive letters
+
+Problem: Module not found
+Solution: Install required packages:
+         pip install psutil watchdog --break-system-packages
+
+
+EXAMPLE SESSION
+===============
+
+$ sudo python3 usb_forensic_toolkit.py
+
+================================================================================
+USB FORENSIC ANALYSIS & INCIDENT RESPONSE TOOLKIT
+================================================================================
+Log Directory: /path/to/usb_forensics_logs
+Started: 2024-02-11 14:30:00
+
+Monitoring for USB device activity...
+Press Ctrl+C to stop and generate summary report
+
+================================================================================
+USB DEVICE INSERTED
+================================================================================
+Device Path: /dev/sdb1
+Mount Point: /media/user/USB_DRIVE
+Device Name: USB_DRIVE
+Size: 15.23 GB
+Time: 2024-02-11 14:30:45
+================================================================================
+
+[2024-02-11T14:31:12] FILE_CREATED: /media/user/USB_DRIVE/document.pdf
+[2024-02-11T14:31:45] FOLDER_CREATED: /media/user/USB_DRIVE/backup
+[2024-02-11T14:32:03] FILE_MODIFIED: /media/user/USB_DRIVE/data.xlsx
+
+^C
+Shutting down...
+
+Summary report generated: usb_forensics_logs/summary_report_20240211_143500.txt
+USB Forensic Toolkit stopped successfully
+
+
+SECURITY NOTES
+==============
+
+⚠ This tool captures detailed information about all USB file operations
+⚠ Protect log files - they contain sensitive data
+⚠ Use in accordance with applicable laws and regulations
+⚠ Obtain proper authorization before monitoring
+
+
+FORENSIC USE CASES
+==================
+
+1. Data Exfiltration Detection
+   - Monitor unauthorized file copies
+   - Track large transfers
+
+2. Incident Response
+   - Timeline reconstruction
+   - Evidence collection
+
+3. Malware Analysis
+   - Detect suspicious file creation
+   - Track file modifications
+
+4. Compliance Auditing
+   - USB usage monitoring
+   - File transfer audits
+
+
+NEED MORE HELP?
+===============
+
+See README.md for:
+- Detailed feature descriptions
+- Log file format specifications
+- Advanced usage examples
+- Platform-specific notes
+
+================================================================================

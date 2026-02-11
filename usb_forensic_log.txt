@@ -1,0 +1,6 @@
+2026-02-11 15:39:27,469 - Starting USB Forensic Analysis and Incident Response Toolkit...
+2026-02-11 15:39:57,479 - Ignoring non-removable mount: /run/media/vng370/16D9-802B
+2026-02-11 15:41:22,498 - Detected USB removal from mount point: /run/media/vng370/16D9-802B
+2026-02-11 15:41:27,501 - Ignoring non-removable mount: /run/media/vng370/16D9-802B
+2026-02-11 15:42:53,137 - Shutting down toolkit...
+2026-02-11 15:42:53,137 - Toolkit shutdown complete.
