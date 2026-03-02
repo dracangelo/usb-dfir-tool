@@ -52,7 +52,7 @@ pip install psutil watchdog
 
 ```bash
 # Clone or download the toolkit
-wget https://example.com/usb_forensic_toolkit.py
+wget (https://github.com/dracangelo/usb-dfir-tool)
 
 # Make it executable (Linux/Mac)
 chmod +x usb_forensic_toolkit.py
